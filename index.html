@@ -1,79 +1,100 @@
-<!doctype html>
-<option value="general">General</option>
-<option value="math">Math</option>
-<option value="programming">Programming</option>
-</select>
-</label>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Landing Page -->
+        <div id="landing-page" class="card">
+            <h1>Dynamic Quiz Application</h1>
+            <p>Test your knowledge with our interactive quiz. Select a category and difficulty level to get started!</p>
+            
+            <div class="category-selection">
+                <h2>Select Category</h2>
+                <div class="category-options">
+                    <div class="category-option active" data-category="general">General Knowledge</div>
+                    <div class="category-option" data-category="science">Science</div>
+                    <div class="category-option" data-category="history">History</div>
+                    <div class="category-option" data-category="programming">Programming</div>
+                </div>
+            </div>
+            
+            <div class="difficulty-selection">
+                <h2>Select Difficulty</h2>
+                <div class="difficulty-options">
+                    <div class="difficulty-option active" data-difficulty="easy">Easy</div>
+                    <div class="difficulty-option" data-difficulty="medium">Medium</div>
+                    <div class="difficulty-option" data-difficulty="hard">Hard</div>
+                </div>
+            </div>
+            
+            <button id="start-quiz-btn">Start Quiz</button>
+        </div>
+        
+        <!-- Quiz Page -->
+        <div id="quiz-page" class="card hidden">
+            <div class="quiz-header">
+                <div class="question-number">Question <span id="current-question">1</span> of <span id="total-questions">10</span></div>
+                <div class="timer" id="timer">30s</div>
+            </div>
+            
+            <div class="progress-bar">
+                <div class="progress" id="progress-bar"></div>
+            </div>
+            
+            <h2 id="question-text">Question text will appear here</h2>
+            
+            <div class="options-container" id="options-container">
+                <!-- Options will be dynamically inserted here -->
+            </div>
+            
+            <div class="navigation-buttons">
+                <button id="prev-btn" class="btn-danger"><i class="fas fa-arrow-left"></i> Previous</button>
+                <button id="next-btn">Next <i class="fas fa-arrow-right"></i></button>
+                <button id="submit-quiz-btn" class="btn-success hidden">Submit Quiz</button>
+            </div>
+        </div>
+        
+        <!-- Results Page -->
+        <div id="results-page" class="card hidden">
+            <h1>Quiz Results</h1>
+            
+            <div class="result-summary">
+                <div class="result-item correct-answers">
+                    <h3 id="correct-count">0</h3>
+                    <p>Correct Answers</p>
+                </div>
+                <div class="result-item incorrect-answers">
+                    <h3 id="incorrect-count">0</h3>
+                    <p>Incorrect Answers</p>
+                </div>
+                <div class="result-item time-spent">
+                    <h3 id="total-time">0s</h3>
+                    <p>Total Time</p>
+                </div>
+            </div>
+            
+            <div class="chart-container">
+                <canvas id="results-chart"></canvas>
+            </div>
+            
+            <div class="question-review">
+                <h2>Question Review</h2>
+                <div id="review-container">
+                    <!-- Question reviews will be dynamically inserted here -->
+                </div>
+            </div>
+            
+            <button id="restart-quiz-btn">Restart Quiz</button>
+        </div>
+    </div>
 
-
-<label>Difficulty
-<select id="difficultySelect">
-<option value="easy">Easy</option>
-<option value="medium">Medium</option>
-<option value="hard">Hard</option>
-</select>
-</label>
-
-
-<label>Questions
-<select id="numQuestions">
-<option value="5">5</option>
-<option value="10" selected>10</option>
-<option value="15">15</option>
-</select>
-</label>
-
-
-<button id="startBtn" class="btn">Start Quiz</button>
-</div>
-</section>
-
-
-<section id="quiz" class="card hidden">
-<div class="quiz-header">
-<div id="progress">Question <span id="currentIndex">1</span> / <span id="totalQuestions">10</span></div>
-<div id="timer">Time: <span id="timeRemaining">15</span>s</div>
-</div>
-
-
-<div id="questionContainer">
-<h3 id="questionText"></h3>
-<ul id="optionsList"></ul>
-</div>
-
-
-<div class="nav">
-<button id="prevBtn" class="btn">Previous</button>
-<button id="nextBtn" class="btn">Next</button>
-<button id="submitBtn" class="btn primary">Submit</button>
-</div>
-</section>
-
-
-<section id="results" class="card hidden">
-<h2>Result Analysis</h2>
-<div id="summary">
-<p>Total Questions: <span id="resTotal"></span></p>
-<p>Correct: <span id="resCorrect"></span></p>
-<p>Incorrect: <span id="resIncorrect"></span></p>
-<p>Score: <span id="resScore"></span>%</p>
-</div>
-
-
-<canvas id="timeChart" width="400" height="200"></canvas>
-<canvas id="pieChart" width="400" height="200"></canvas>
-
-
-<button id="restartBtn" class="btn">Back to Start</button>
-</section>
-
-
-<footer>
-<small>Built with PHP, JavaScript, and Chart.js — No backend required.</small>
-</footer>
-</main>
-
-
-<script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
