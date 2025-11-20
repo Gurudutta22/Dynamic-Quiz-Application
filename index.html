@@ -1,0 +1,79 @@
+<!doctype html>
+<option value="general">General</option>
+<option value="math">Math</option>
+<option value="programming">Programming</option>
+</select>
+</label>
+
+
+<label>Difficulty
+<select id="difficultySelect">
+<option value="easy">Easy</option>
+<option value="medium">Medium</option>
+<option value="hard">Hard</option>
+</select>
+</label>
+
+
+<label>Questions
+<select id="numQuestions">
+<option value="5">5</option>
+<option value="10" selected>10</option>
+<option value="15">15</option>
+</select>
+</label>
+
+
+<button id="startBtn" class="btn">Start Quiz</button>
+</div>
+</section>
+
+
+<section id="quiz" class="card hidden">
+<div class="quiz-header">
+<div id="progress">Question <span id="currentIndex">1</span> / <span id="totalQuestions">10</span></div>
+<div id="timer">Time: <span id="timeRemaining">15</span>s</div>
+</div>
+
+
+<div id="questionContainer">
+<h3 id="questionText"></h3>
+<ul id="optionsList"></ul>
+</div>
+
+
+<div class="nav">
+<button id="prevBtn" class="btn">Previous</button>
+<button id="nextBtn" class="btn">Next</button>
+<button id="submitBtn" class="btn primary">Submit</button>
+</div>
+</section>
+
+
+<section id="results" class="card hidden">
+<h2>Result Analysis</h2>
+<div id="summary">
+<p>Total Questions: <span id="resTotal"></span></p>
+<p>Correct: <span id="resCorrect"></span></p>
+<p>Incorrect: <span id="resIncorrect"></span></p>
+<p>Score: <span id="resScore"></span>%</p>
+</div>
+
+
+<canvas id="timeChart" width="400" height="200"></canvas>
+<canvas id="pieChart" width="400" height="200"></canvas>
+
+
+<button id="restartBtn" class="btn">Back to Start</button>
+</section>
+
+
+<footer>
+<small>Built with PHP, JavaScript, and Chart.js — No backend required.</small>
+</footer>
+</main>
+
+
+<script src="script.js"></script>
+</body>
+</html>

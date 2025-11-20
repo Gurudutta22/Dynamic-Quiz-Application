@@ -1,0 +1,18 @@
+:root{--bg:#f6f7fb;--card:#ffffff;--accent:#1f6feb;--muted:#666}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);color:#111}
+.container{max-width:900px;margin:24px auto;padding:16px}
+.card{background:var(--card);padding:18px;border-radius:10px;box-shadow:0 6px 20px rgba(21,35,65,0.06);margin-bottom:16px}
+.hidden{display:none}
+header h1{margin:0 0 12px;font-size:20px}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.controls label{display:flex;flex-direction:column;font-size:14px}
+.btn{padding:8px 14px;border-radius:8px;border:1px solid rgba(0,0,0,0.08);background:#fff;cursor:pointer}
+.btn.primary{background:var(--accent);color:#fff;border:none}
+.quiz-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+#optionsList{list-style:none;padding:0;margin:0}
+#optionsList li{padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-bottom:8px;cursor:pointer}
+#optionsList li.selected{background:rgba(31,111,235,0.08);border-color:var(--accent)}
+.nav{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+footer{margin-top:10px;text-align:center;color:var(--muted)}
+@media(max-width:600px){.controls{flex-direction:column;align-items:stretch}}
